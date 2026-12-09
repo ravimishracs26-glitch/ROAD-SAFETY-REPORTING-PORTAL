@@ -1,0 +1,26 @@
+services:
+  - type: web
+    name: road-safety-reporting-portal
+    runtime: python
+    buildCommand: "pip install -r requirements.txt"
+    startCommand: "python -m app.server"
+    healthCheckPath: /health
+    disk:
+      name: portal-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: PORTAL_ENV
+        value: production
+      - key: PORTAL_DB_PATH
+        value: /var/data/portal.db
+      - key: PORTAL_UPLOAD_DIR
+        value: /var/data/uploads
+      - key: PORTAL_SESSION_SECRET
+        generateValue: true
+      - key: PORTAL_HASH_SALT
+        generateValue: true
+      - key: MODERATOR_USERS
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false

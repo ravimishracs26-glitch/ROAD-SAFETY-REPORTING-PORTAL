@@ -87,10 +87,15 @@ Optional environment variables:
 - `PORTAL_HASH_SALT` (set a strong salt in production)
 - `MODERATOR_USERS` (JSON object mapping moderator IDs to passwords; required for moderator sign-in)
 
-### 3. Deploy to a Public URL
-Because the app uses only Python 3 standard library + SQLite:
-- **Render / Railway / Fly.io / Google Cloud Run**: Set start command to `PORTAL_HOST=0.0.0.0 python -m app.server` (or run `python seed.py && PORTAL_HOST=0.0.0.0 python -m app.server`).
-- **Quick Live Demo Tunnel**: Run `python -m app.server` locally and expose port `8000` via Cloudflare Quick Tunnel (`cloudflared tunnel --url http://127.0.0.1:8000`).
+### 3. Deploy to Render (or Other Cloud Platforms)
+Because the app uses only Python 3 standard library + SQLite (`requirements.txt` has zero external dependencies and `.python-version` targets `3.14`):
+- **Render (`render.yaml` included):**
+  - **Build Command:** `pip install -r requirements.txt`
+  - **Start Command:** `python -m app.server` (automatically binds `0.0.0.0:$PORT` on Render)
+  - **Health Check Path:** `/health`
+  - **Persistent Disk:** Mount a disk at `/var/data` (or set `PORTAL_DB_PATH=/var/data/portal.db` and `PORTAL_UPLOAD_DIR=/var/data/uploads`).
+  - **Required Production Env Vars:** `MODERATOR_USERS`, `PORTAL_SESSION_SECRET`, `PORTAL_HASH_SALT` (plus optional `GEMINI_API_KEY`).
+- **Quick Live Demo Tunnel:** Run `python -m app.server` locally and expose port `8000` via Cloudflare Quick Tunnel (`cloudflared tunnel --url http://127.0.0.1:8000`).
 
 ---
 

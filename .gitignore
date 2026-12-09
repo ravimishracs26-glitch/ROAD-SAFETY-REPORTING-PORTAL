@@ -20,10 +20,12 @@ build/
 dist/
 *.egg-info/
 
-# Local runtime SQLite database & browser temp profiles (recreated via seed.py)
+# Local runtime SQLite database, uploads & browser temp profiles (recreated via seed.py)
 portal.db
 *.db-journal
 *.sqlite3
+uploads/*
+!uploads/.gitkeep
 .chrome_tmp/
 
 # OS & editor temporary files
