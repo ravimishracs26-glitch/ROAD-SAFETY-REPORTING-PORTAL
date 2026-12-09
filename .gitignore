@@ -1,0 +1,33 @@
+# Dependencies & Node caches
+node_modules/
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets.*
+
+# Python build caches & virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.venv/
+venv/
+build/
+dist/
+*.egg-info/
+
+# Local runtime SQLite database & browser temp profiles (recreated via seed.py)
+portal.db
+*.db-journal
+*.sqlite3
+.chrome_tmp/
+
+# OS & editor temporary files
+.DS_Store
+Thumbs.db
+*.tmp
+*.log
